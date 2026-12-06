@@ -25,6 +25,11 @@ if (LINE.trim().length === 0) {
 if (LINE.includes("\n") || LINE.includes("\r")) {
   fail("line must be a single line");
 }
+// The judge's first criterion: the line must plainly promote Indonesia.
+// Guard against a future edit accidentally dropping the country itself.
+if (!/indonesia/i.test(LINE)) {
+  fail("line must plainly name Indonesia");
+}
 
 // --- resolve the output location ---
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
